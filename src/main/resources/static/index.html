@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customers - First Java CRUD</title>
+<style>
+  body { font-family: sans-serif; max-width: 800px; margin: 30px auto; }
+  table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+  th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+  input { margin: 3px; padding: 4px; }
+  #msg { color: #b00; }
+</style>
+</head>
+<body>
+<h1>Customers</h1>
+<p>Simple GUI. It uses the same REST API (<code>/api/customers</code>), so it works on the same data.</p>
+
+<div>
+  <input id="id" type="hidden">
+  <input id="firstName" placeholder="First name">
+  <input id="lastName" placeholder="Last name">
+  <input id="email" placeholder="Email">
+  <button onclick="save()">Save</button>
+  <button onclick="clearForm()">Clear</button>
+</div>
+<div>
+  <input id="filter" placeholder="Filter by name">
+  <button onclick="load()">Search</button>
+</div>
+<p id="msg"></p>
+
+<table>
+  <thead><tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th></th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+async function load() {
+  const name = document.getElementById('filter').value;
+  const url = name ? '/api/customers?name=' + encodeURIComponent(name) : '/api/customers';
+  const data = await (await fetch(url)).json();
+  const rows = document.getElementById('rows');
+  rows.innerHTML = '';
+  data.forEach(c => {
+    const tr = document.createElement('tr');
+    [c.id, c.firstName, c.lastName, c.email].forEach(v => {
+      const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+    });
+    const td = document.createElement('td');
+    const edit = document.createElement('button'); edit.textContent = 'Edit';
+    edit.onclick = () => { for (const k of ['id','firstName','lastName','email']) document.getElementById(k).value = c[k]; };
+    const del = document.createElement('button'); del.textContent = 'Delete';
+    del.onclick = async () => { await fetch('/api/customers/' + c.id, {method: 'DELETE'}); load(); };
+    td.append(edit, del); tr.appendChild(td);
+    rows.appendChild(tr);
+  });
+}
+async function save() {
+  const id = document.getElementById('id').value;
+  const body = {
+    firstName: document.getElementById('firstName').value,
+    lastName: document.getElementById('lastName').value,
+    email: document.getElementById('email').value
+  };
+  const res = await fetch(id ? '/api/customers/' + id : '/api/customers', {
+    method: id ? 'PUT' : 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  });
+  document.getElementById('msg').textContent = res.ok ? '' : (await res.json()).message;
+  if (res.ok) { clearForm(); load(); }
+}
+function clearForm() { for (const k of ['id','firstName','lastName','email']) document.getElementById(k).value = ''; }
+load();
+</script>
+</body>
+</html>

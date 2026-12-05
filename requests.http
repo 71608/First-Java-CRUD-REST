@@ -1,0 +1,50 @@
+### Application info
+GET http://localhost:8080/api/info
+
+### All customers
+GET http://localhost:8080/api/customers
+
+### Customer by ID
+GET http://localhost:8080/api/customers/1
+
+### Customer that does not exist -> 404
+GET http://localhost:8080/api/customers/999
+
+### Filter by name
+GET http://localhost:8080/api/customers?name=John
+
+### Create customer -> 201
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Piotr",
+  "lastName": "Zielinski",
+  "email": "piotr.zielinski@example.com"
+}
+
+### Create invalid customer -> 400
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Test",
+  "email": "not-an-email"
+}
+
+### Update customer -> 200
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith-Updated",
+  "email": "john.updated@example.com"
+}
+
+### Delete customer -> 204
+DELETE http://localhost:8080/api/customers/2
+
+### Statistics (added by partner via Pull Request)
+GET http://localhost:8080/api/customers/statistics
