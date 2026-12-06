@@ -117,5 +117,5 @@ See the [`doc`](doc/) directory.
 
 ## Team collaboration – Pull Requests
 
-- Partner's PR to my repository (statistics endpoint): https://github.com/USERNAME/First-Java-CRUD-REST/pull/1 <!-- TODO -->
-- My PR to partner's repository: https://github.com/vistula-team-project-72709/First-Java-CRUD-REST/pull/1 <!-- TODO: check PR number -->
+- Partner's PR to my repository (statistics endpoint, student 72709): https://github.com/71608/First-Java-CRUD-REST/pull/1
+- My PR to partner's repository (statistics endpoint, student 71608): https://github.com/vistula-team-project-72709/First-Java-CRUD-REST/pull/1
